@@ -255,6 +255,75 @@ html:lang(en) #choices button{font-size:16px;line-height:1.2}
  html:lang(en) .tools{gap:1.1vw}
  html:lang(en) .tools button{width:9.1vw}
 }
+
+/* Welcome card for a first walk through the town. */
+#walkGuide {
+ position:absolute; inset:0; z-index:6; display:grid; place-items:center;
+ padding:12px; background:#080e27a8; backdrop-filter:blur(5px);
+}
+#walkGuide article {
+ width:min(480px,94vw); max-height:92dvh; padding:20px 25px 23px;
+ background:radial-gradient(ellipse at top,#fffaf0,#fff2d7 68%,#edd8ae);
+ border:4px double #cda45c; border-radius:17px; text-align:left;
+}
+.walk-welcome { text-align:center; }
+.walk-welcome img { width:48px; height:61px; object-fit:contain; margin:auto; display:block; }
+#walkGuide h1 { color:#771f32; font:400 clamp(30px,4vw,42px)/1.22 Noel,var(--song); letter-spacing:.055em; margin:5px 0 6px; }
+#walkGuide .walk-welcome p { margin:0 0 12px; font-size:14px; color:#885b36; }
+.walk-steps { list-style:none; padding:0; margin:0 0 17px; }
+.walk-steps li {
+ display:grid; grid-template-columns:104px 1fr; align-items:center; gap:12px;
+ padding:10px 0; border-top:1px solid #b6976238; min-height:68px;
+}
+.walk-steps strong { display:block; color:#19483e; font:700 16px/1.3 "PingFang SC",system-ui,sans-serif; }
+#walkGuide .walk-steps p { color:#694735; font:400 13px/1.55 "PingFang SC",system-ui,sans-serif; margin:4px 0 0; }
+.walk-demo { display:flex; justify-content:center; align-items:center; gap:8px; color:#97672e; }
+.walk-keys { display:grid; grid-template-columns:repeat(3,27px); justify-content:center; gap:3px; }
+.walk-keys kbd:first-child { grid-column:2; }
+.walk-keys kbd:nth-child(2) { grid-column:1; }
+#walkGuide kbd {
+ display:grid; place-items:center; min-width:29px; height:27px; padding:0 3px;
+ border:1px solid #bd9860; border-radius:5px; background:#fffaf0;
+ box-shadow:0 2px #c8a87e; color:#723b23; font:700 14px/1 system-ui,sans-serif;
+}
+.walk-demo > kbd { width:34px; height:33px; font-size:19px; }
+.walk-mouse { display:block; position:relative; width:25px; height:36px; border:2px solid #9a713c; border-radius:13px; }
+.walk-mouse:after { content:""; position:absolute; width:2px; height:10px; background:#9a713c; left:calc(50% - 1px); top:4px; }
+.walk-stick { width:54px; height:54px; border-radius:50%; border:1px solid #b08a54; background:#dfceb17d; display:grid; place-items:center; }
+.walk-stick span { width:23px; height:23px; border-radius:50%; background:#967142; transform:translate(7px,-7px); box-shadow:0 2px 3px #674a2440; }
+.walk-swipe { font:600 38px/1 system-ui,sans-serif; }
+.walk-demo .i { width:32px; height:32px; }
+#beginWalk { display:block; width:100%; font-size:18px; min-height:47px; background:linear-gradient(#a8273c,#80152a); }
+#beginWalk:focus-visible { outline:2px solid #b68331; outline-offset:3px; }
+html:lang(en) #walkGuide h1 { font:700 29px/1.18 Georgia,serif; letter-spacing:0; }
+@media(max-width:450px) {
+ #walkGuide article { padding:16px 16px 18px; }
+ .walk-welcome img { width:40px; height:48px; }
+ .walk-steps li { grid-template-columns:86px 1fr; gap:9px; min-height:63px; padding:9px 0; }
+ #walkGuide .walk-steps p { font-size:13px; }
+}
+@media(max-height:480px) and (orientation:landscape) {
+ #walkGuide article { width:min(650px,95vw); padding:12px 19px; }
+ .walk-welcome img { display:none; }
+ #walkGuide h1 { font-size:27px; margin:2px 0 4px; }
+ #walkGuide .walk-welcome p { margin-bottom:8px; }
+ .walk-steps { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin-bottom:8px; }
+ .walk-steps li { grid-template-columns:74px 1fr; gap:7px; min-height:64px; padding:6px 0; }
+ #beginWalk { min-height:40px; padding:6px; }
+}
+@media(max-width:366px) {
+ #walkGuide article { padding:12px 13px 14px; }
+ .walk-welcome img { width:34px; height:40px; }
+ #walkGuide h1 { font-size:28px; }
+ html:lang(en) #walkGuide h1 { font-size:24px; }
+ #walkGuide .walk-welcome p { font-size:12px; margin-bottom:8px; }
+ .walk-steps { margin-bottom:12px; }
+ .walk-steps li { grid-template-columns:66px 1fr; min-height:56px; padding:7px 0; gap:8px; }
+ .walk-steps strong { font-size:14px; }
+ #walkGuide .walk-steps p { font-size:12px; line-height:1.48; }
+ .walk-stick { width:44px; height:44px; }
+ #beginWalk { min-height:44px; font-size:16px; padding:8px 4px; }
+}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;height:0;width:0" aria-hidden="true"><defs>
 
 <symbol id="pen" viewBox="0 0 28 28"><path d="M3 25 19 9M6 22c-1-8 4-15 12-18l7-1-2 8-6 2 4 .7c-4 6-9 8-15 8.3ZM14 25h11"/></symbol>
@@ -280,11 +349,30 @@ html:lang(en) #choices button{font-size:16px;line-height:1.2}
 <canvas id="proof" width="1600" height="360" aria-label="祝福牌预览"></canvas><h2><svg class="i"><use href="#burst"/></svg>烟花配色</h2>
 <div id="colors"><button type="button"><i style="--c:#ffca52;--d:#cb7615"></i>鎏金</button><button type="button"><i style="--c:#ff8b9e;--d:#c34162"></i>玫瑰</button><button type="button"><i style="--c:#7cc6fd;--d:#416aca"></i>冰蓝</button></div>
 <button id="send" class="cta"><svg class="i"><use href="#burst"/></svg>生成专属链接</button><button type="button" id="wander">返回小镇</button></form></div>
-<div id="toast" role="status" hidden></div><div id="panel" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"><h1 id="heading"></h1><p id="story"></p><input id="shareURL" readonly aria-label="分享网址" hidden><div id="choices"></div><button id="dismiss">返回小镇</button></article></div><div id="loading"><div class="type"><em>✦ 平安夜 ✦</em><strong>圣诞快乐</strong></div><small id="status">星愿镇</small></div></main><script>
+<div id="toast" role="status" hidden></div><div id="panel" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"><h1 id="heading"></h1><p id="story"></p><input id="shareURL" readonly aria-label="分享网址" hidden><div id="choices"></div><button id="dismiss">返回小镇</button></article></div>
+<div id="walkGuide" hidden>
+ <article role="dialog" aria-modal="true" aria-labelledby="walkTitle">
+  <div class="walk-welcome"><img src="res/tree.png" alt=""><h1 id="walkTitle">欢迎来到星愿镇</h1><p>跟着灯光去散步，看看小镇藏着哪些惊喜。</p></div>
+  <ul id="desktopControls" class="walk-steps">
+   <li><div class="walk-keys" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div><strong>自由行走</strong><p>W 前进，S 后退，A 左移，D 右移。按住 Shift 快走。</p></div></li>
+   <li><div class="walk-demo" aria-hidden="true"><span class="walk-mouse"></span><span>↔</span></div><div><strong>环顾四周</strong><p>按住鼠标拖动画面，看看周围的风景。</p></div></li>
+   <li><div class="walk-demo" aria-hidden="true"><kbd>E</kbd></div><div><strong>和小镇居民互动</strong><p>靠近居民或店铺，按 E 或点底部的互动按钮。</p></div></li>
+   <li><div class="walk-demo" aria-hidden="true"><kbd>M</kbd></div><div><strong>寻找有趣的地方</strong><p>按 M 或点「小镇指南」，可直接前往集市等地点。</p></div></li>
+  </ul>
+  <ul id="touchControls" class="walk-steps" hidden>
+   <li><div class="walk-demo" aria-hidden="true"><span class="walk-stick"><span></span></span></div><div><strong>自由行走</strong><p>按住左下角的圆形摇杆，向想去的方向拖动。</p></div></li>
+   <li><div class="walk-demo" aria-hidden="true"><span class="walk-swipe">↔</span></div><div><strong>环顾四周</strong><p>用另一根手指拖动画面，自由调整视角。</p></div></li>
+   <li><div class="walk-demo" aria-hidden="true"><svg class="i"><use href="#market"/></svg></div><div><strong>和小镇居民互动</strong><p>走近居民或店铺，点击底部出现的互动按钮。</p></div></li>
+   <li><div class="walk-demo" aria-hidden="true"><svg class="i"><use href="#tree"/></svg></div><div><strong>寻找有趣的地方</strong><p>点击「小镇指南」，可直接前往集市等地点。</p></div></li>
+  </ul>
+  <button id="beginWalk">开始逛小镇</button>
+ </article>
+</div>
+<div id="loading"><div class="type"><em>✦ 平安夜 ✦</em><strong>圣诞快乐</strong></div><small id="status">星愿镇</small></div></main><script>
 if(document.documentElement.lang==='en'){
  document.title='Starwish Town · Christmas Eve'
  document.querySelector('#loading em').textContent='✦ Christmas Eve ✦'
  document.querySelector('#loading strong').textContent='Merry Christmas'
  document.getElementById('status').textContent='Starwish Town'
 }
-</script><script src="game.js?v=1220-lang" defer onerror="document.getElementById('status').textContent=document.documentElement.lang==='en'?'Please refresh':'请刷新重试'"></script></body></html>
+</script><script src="game.js?v=1224-walkguide" defer onerror="document.getElementById('status').textContent=document.documentElement.lang==='en'?'Please refresh':'请刷新重试'"></script></body></html>
