@@ -1,0 +1,6 @@
+Local foreground extraction
+ONNX Runtime Web 1.17.3 (WASM SIMD) — Microsoft, MIT, see ORT.txt and notices.txt
+https://www.npmjs.com/package/onnxruntime-web/v/1.17.3
+U²-NetP — Qin et al., U-2-Net, see U2NET.txt
+https://github.com/xuebinqin/U-2-Net
+quick.onnx from https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
