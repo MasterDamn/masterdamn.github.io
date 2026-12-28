@@ -212,6 +212,94 @@ dialog.reel{width:min(1150px,96vw);text-align:center;padding-inline:0}
 #controls .hint,#controls .row .sampleTip{font-size:16px}
 @media(max-width:640px){#controls .hint,#controls .row .sampleTip{font-size:14px}#content .noteChoice #editVerse,.stageChoice span{font-size:16px}}
 
+
+/* Thumb reach, visual viewport and safe-area insets on portrait devices. */
+@media(max-width:740px){
+ body {height:100dvh}
+ header{padding: max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+ #home{white-space:nowrap}
+ header nav{gap:3px}
+ header nav button,header nav button.circle{min-width:38px;width:38px;min-height:38px}
+ nav svg{flex:none}
+ dialog:not(.zoom,.reader){max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:16px}
+ dialog:not(.zoom,.reader) .heading{margin-bottom:8px}
+ dialog #close{width:40px;height:40px;flex:none}
+ .editor .heading #editSound{width:40px;min-height:40px}
+ dialog.editor{width:min(96vw,580px)}
+ .editor #content{scroll-padding-bottom:72px;overscroll-behavior:contain}
+ .editor .fields{grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:9px}
+ .editor #fields .fields{grid-template-columns:minmax(0,1fr) 9.2em}
+ .editor #fields .fields label{min-width:0}
+ .editor #content .fields input{font-size:17px;min-width:0;padding-inline:3px}
+ .editor #content input[type=date]{max-width:100%;height:38px;font:16px var(--serif)}
+ .editor #fields .paperOptions{gap:6px;display:grid;grid-template-columns:1fr 1fr}
+ .editor .paperOptions label{min-width:0}
+ .editor #fields .paperOptions select{margin:0;width:100%;display:block;font-size:16px}
+ .editor .stageChoice{margin-bottom:8px}
+ .editor #grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:min(21dvh,170px)}
+ .editor .bindActions{z-index:2}
+ #content .noteChoice{margin-bottom:6px}
+ #content .noteChoice label{margin-block:3px}
+ .zoom #content .row{gap:6px}
+}
+.pocket footer{bottom:max(18px,calc(env(safe-area-inset-bottom) + 6px));gap:8px}
+.pocket .bar{gap:10px}
+.pocket #controls .circle{min-width:44px;min-height:44px}
+.pocket .bar .count{height:44px;min-width:86px}
+.pocket #controls .hint{letter-spacing:0;font-size:15px;line-height:22px;text-align:center}
+.pocket #controls .row .link{min-height:36px;letter-spacing:1px}
+.pocket #controls .primary{min-height:49px;padding-inline:24px}
+.pocket .bar .primary:is(#create,#write,#again){padding-inline:13px}
+@media(max-width:365px){
+ .pocket #controls .bar{gap:6px}
+ .pocket #controls .circle{min-width:40px}
+ .pocket #controls .primary{padding-inline:10px;font-size:19px}
+ .pocket #controls .link{letter-spacing:0;font-size:16px}
+ header nav button,header nav button.circle{width:34px;min-width:34px;min-height:36px}
+ .editor #fields .fields{grid-template-columns:minmax(0,1fr) 8.4em}
+ #content .stageChoice span{font-size:14px}
+ dialog.editor:not(.zoom,.reader){padding:12px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ header{padding:5px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+ footer{bottom:max(5px,env(safe-area-inset-bottom))}
+ #controls button{min-height:36px}
+ #home,#home em{font-size:23px}
+ #controls .bar .count{min-height:36px}
+}
+
+
+/* Keep editing actions accessible above the keyboard and the safe area. */
+@media(max-width:740px){
+ #content .stageChoice{flex-wrap:wrap}
+ #fields>.row{display:grid;grid-template-columns:1fr 1fr 1.45fr 1fr;gap:4px}
+ #fields>.row button{font-size:15px!important;padding:5px 2px!important;white-space:nowrap}
+ #fields>.row #earlier svg,#fields>.row #later svg{display:none}
+ .editor #fields .fields label,.editor>.heading{min-width:0}
+ .editor #content .fields input{height:38px}
+ .editor #content .fields{margin:4px 0}
+ #content #tip{font-size:14px}
+ .editor .noteChoice{gap:3px}
+ .editor .noteChoice select{max-width:32vw}
+ .editor #content .noteChoice #editVerse{padding:2px 5px}
+ .editor #fields .fields{grid-template-columns:minmax(0,1fr) min(39vw,142px)}
+ .editor #content{scroll-padding-bottom:68px}
+ .editor #content input,.editor #content select{scroll-margin-bottom:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .editor #grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));max-height:112px}
+ dialog.editor:not(.zoom,.reader){width:min(94vw,752px);padding:10px 20px;max-height:94dvh}
+ .editor .heading,.editor .fields label{margin:0!important}
+ .editor .heading h2{font-size:23px!important}
+ .editor .bindActions{padding:5px 0 0}
+ .editor #content .bindActions button{font-size:17px!important;min-height:36px!important}
+ .editor #content .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .editor #content .fields label{display:flex;align-items:center;gap:5px;white-space:nowrap}
+ .editor #content .fields input{margin:0;padding:3px;min-width:0;width:100%;font-size:16px}
+ .editor #content .row button{font-size:16px;min-height:33px;padding:4px}
+ #content #tip{font-size:14px}
+}
+
 </style>
 <!-- Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
@@ -6115,7 +6203,7 @@ function reelForm(start=0){
  let pressed,dist=0
  function locate(i){
   const id=pages.findIndex(p=>p.ids?.includes(i))
-  dialog.close();jump(one?id+1:Math.floor(id/2)+1)
+  dialog.close();jump(one?id+1:Math.floor(id/2)+1,id%2)
  }
  arr.forEach((a,i)=>{
   const b=el('button'),im=el('img')
@@ -6373,7 +6461,7 @@ function drawSky(t){
  for(let i=pages.length-2;i<pages.length;i++){
   const tile=tiles.get(i)
   if(!tile)continue
-  sunrise(tile.c.getContext('2d'),i,t)
+  sunrise(tile.c.getContext('2d'),i,t,pocket()&&i===pages.length-1)
   room?.refresh(i)
  }
  if(!room&&!turn)paint()
@@ -6381,7 +6469,7 @@ function drawSky(t){
 function scrubSky(x){
  yearRun++
  const {x:cx,scale}=layout(last)
- drawSky(clamp(.5+(x-cx)/(1600*scale),0,1))
+ drawSky(clamp(.5+(x-(pocket()?W/2:cx))/((pocket()?789:1600)*scale),0,1))
 }
 function showYear(from=0){
  if(at!==last||recording||!album.photos.length)return
@@ -6418,8 +6506,8 @@ function flying(g,x,y,s,angle,t,col){
  g.quadraticCurveTo(-2,13,13,1);g.fill()
  g.restore()
 }
-function sunrise(g,index,t=1){
- const first=one||index===pages.length-2
+function sunrise(g,index,t=1,single=one){
+ const first=single||index===pages.length-2
  const dawn=phase(t,.295,.699),sky=phase(t,.302,.71)
  g.save()
  if(!first)g.translate(-900,0)
@@ -6436,7 +6524,7 @@ function sunrise(g,index,t=1){
  }
  if(dawn<1){
   g.save()
-  if(one){g.translate(-452,46);g.scale(.83,.83)}
+  if(single){g.translate(-452,46);g.scale(.83,.83)}
   northSky(g,t,1-phase(t,.28,.53))
   g.restore()
  }
@@ -6458,7 +6546,7 @@ function sunrise(g,index,t=1){
  const bx=-115+q*902+515*Math.sin(q*Math.PI)+224*Math.sin(q*Math.PI*2-.45)*(1-q)
  const by=593-353*q+126*Math.sin(q*Math.PI*2)
  if(first){
-  g.save();g.translate(58,109);g.scale(.803,.803)
+  g.save();g.translate(single?154:58,single?-8:109);g.scale(single?.612:.803,single?.612:.803)
   g.globalCompositeOperation='multiply'
   if(t>=.86)g.drawImage(art.logo,0,0,990,528)
   else{
@@ -6489,29 +6577,33 @@ function sunrise(g,index,t=1){
   flying(g,bx,by,1.13+.39*Math.sin(q*3),-.16,t,sky<.44?'#fff0c9':'#122f4f')
   g.restore()
  }
- if(!first||one){
+ if(!first||single){
   g.translate(first?0:900,0)
-  if(!one){
+  if(!single){
    g.globalAlpha=phase(t,.45,.68)
    type(g,'一 月 一 日',445,113,38,'#7a3524',serif,430)
    for(const x of [136,590])fill(g,x,112,164,1.65,'#8b503767')
   }
   g.globalAlpha=phase(t,.56,.95)
   const text=album.wish||defaultWish
-  if(!one&&text===defaultWish){
+  if(!single&&text===defaultWish){
    const rows=['新年快乐。','愿新一年的清晨，有人和你分一笼','热气腾腾的包子。傍晚回家，天边还有','一小块晚霞，等你慢慢走。','愿想念的人常见面，想做的事有开头。','等到明年再翻开这本手帐，你会笑着说，','那时写下的愿望，后来都成了日子。']
    rows.forEach((str,k)=>{
     g.globalAlpha=phase(t,.46+k*.048,.65+k*.048)
     type(g,str,447,[214,303,363,423,519,579,639][k]+(1-g.globalAlpha)*19,k?39:49,'#462a21',serif,758)
    })
   }else{
-   if(one)fill(g,49,485,802,502,'#fff1d7df')
-   letterpress(g,text,81,(one?520:176)+20*(1-g.globalAlpha),738,one?430:497,one?36:44,'#3f2a1c','center')
+   if(single){
+    // Reserve the bottom of the sky for the sun and the lower third for reflections.
+    g.save();g.shadowColor='#fff5cc';g.shadowBlur=7
+    letterpress(g,text,54,311+20*(1-g.globalAlpha),792,album.by?326:370,41,'#3e251e','center')
+    g.restore()
+   }else letterpress(g,text,81,176+20*(1-g.globalAlpha),738,497,44,'#3f2a1c','center')
   }
   g.globalAlpha=phase(t,.83,1)
   if(album.by){
-   const y=one?1023:729
-   if(one)fill(g,286,y-38,538,77,'#ffefd6cc')
+   const y=single?690:729
+
    type(g,album.by,732,y,43,'#713b29',scriptFace,404,'right')
    fill(g,750,y-25,48,50,'#ac3226')
    type(g,'记',774,y,33,'#fff7d8',serif,37)
@@ -6706,7 +6798,7 @@ function invitation(g){
  g.beginPath();g.moveTo(-61,23);g.lineTo(-18,-14);g.lineTo(12,13);g.lineTo(27,3);g.lineTo(63,33);g.stroke()
  g.beginPath();g.arc(21,-25,9,0,7);g.fillStyle=red;g.fill();g.restore()
  heading(g,'把这一年，放进书里。',450,696,47,724,red,'center')
- type(g,'轻点选照片，或把照片拖到这里',450,799,41,ink,serif,711)
+ type(g,'轻点纸面，选几张喜欢的照片',450,799,41,ink,serif,711)
  type(g,'照片只留在你的设备上',450,1075,33,'#865738',serif)
 }
 function corner(g,p,index){
@@ -6721,7 +6813,22 @@ function corner(g,p,index){
 ;
 // The hinge is the origin. All paper coordinates below are in units of a 900 x 1200 leaf.
 const ease=t=>t*t*(3-2*t)
-function layout(n,w=W,h=H,single=one,film=false){
+// Keep real spreads (and their shared binding) in memory on phones. Move the
+// viewpoint across one spread, then bend a sheet to enter the next spread.
+let leafSide=0
+const pocket=()=>!one&&W<=740&&H>W*1.13
+const splitView=n=>pocket()&&n>0&&n<last&&album.photos.length&&!harborAt(n)
+const sideFor=(n,side=leafSide)=>splitView(n)?side:1
+const currentLeaf=()=>indices(at)[at&&pocket()&&!harborAt(at)?sideFor(at):0]
+function layout(n,w=W,h=H,single=one,film=false,side=leafSide){
+ if(!film&&pocket()){
+  const front=n===0,wide=n>0&&harborAt(n)
+  const top=72,bottom=front?154:119
+  const height=Math.min(h-top-bottom-24,w*(front?1.035:wide?.636:1.245))
+  const scale=Math.max(.04,height/PH)
+  return {x:w/2+(wide?0:sideFor(n,side)?-450:450)*scale,
+   y:(h+top-bottom)*.5,scale,angle:front?-.055:0}
+ }
  const front=n===0,compact=h<=560,small=w<681
  const top=film?60:compact?48:small?79:84
  const bottom=film?60:compact?69:front?(small?177:172):(small?137:138)
@@ -6732,6 +6839,11 @@ function layout(n,w=W,h=H,single=one,film=false){
  }
  const scale=Math.max(.04,height/PH)
  return {x:w/2-(front||single?450*scale:0),y:(top+h-bottom)/2+(front?0:0),scale,angle:front?-.067:0}
+}
+function turnPose(m){
+ const a=layout(m.low,W,H,false,false,m.pan?0:1)
+ const b=layout(m.pan?m.low:m.low+1,W,H,false,false,m.pan?1:0)
+ return mixPose(a,b,ease(m.t))
 }
 function mixPose(a,b,t){
  return Object.fromEntries(Object.keys(a).map(k=>[k,a[k]+(b[k]-a[k])*t]))
@@ -6828,9 +6940,9 @@ function paint(g=ctx,n=at,motion=turn,w=W,h=H,dpr=pixel,film=false){ hideHover()
  if(!film&&room){room.update(n,motion);return}
  g.save();g.scale(dpr,dpr);if(!film)g.clearRect(0,0,w,h)
  const low=motion?motion.low:n,high=low+1,t=motion?.t||0
- const pose=motion?mixPose(layout(low,w,h,one,film),layout(high,w,h,one,film),ease(t)):layout(n,w,h,one,film)
+ const pose=motion&&!film&&pocket()?turnPose(motion):motion?mixPose(layout(low,w,h,one,film),layout(high,w,h,one,film),ease(t)):layout(n,w,h,one,film)
  g.translate(pose.x,pose.y);g.rotate(pose.angle);g.scale(pose.scale,pose.scale)
- if(!motion){
+ if(!motion||motion.pan){
   block(g,false,!n);if(n&&!one)block(g,true)
   const ids=indices(n)
   ids.forEach((i,j)=>still(g,i,ids.length===2&&!j?-900:0))
@@ -6856,29 +6968,39 @@ function hit(x,y){
 let runId=0
 function resize(){
  if(recording)return
- const before=one,was=at,ending=was===last
+ const before=one,was=at,ending=was===last,wasPocket=pocket()
  W=book.clientWidth;H=book.clientHeight
  $('desk').style.backgroundImage='url('+(room?asset.wood:W>H?asset.desk:asset.phone)+')'
  pixel=Math.min(devicePixelRatio||1,2.35,Math.sqrt(4100000/(W*H)))
  book.width=Math.round(W*pixel);book.height=Math.round(H*pixel)
- one=false;room?.resize()
+ one=false
+ document.body.classList.toggle('pocket',pocket())
+ room?.resize()
  if(!ready)return
  clearTimeout(drag?.timer);room?.release();const id=++runId;turn=drag=null
+ if(wasPocket!==pocket()){tiles.delete(pages.length-2);tiles.delete(pages.length-1)}
  if(one!==before){
   resetPages();at=!was?0:ending?last:one?2*was-1:Math.ceil(was/2)
  }
- prepare(at).then(()=>{if(id===runId){paint();ui();if(at===last)showYear(skyPosition);else playPaper()}})
+ prepare(at).then(()=>{if(id===runId){if(at===last)drawSky(skyPosition);paint();ui();if(at===last)showYear(skyPosition);else playPaper()}})
 }
 function go(dest,ms){
  if(!album.photos.length&&dest>1)return
  if(recording||!ready||turn||dest===at||dest<0||dest>last)return
  if(!at)beginMusic()
- if(Math.abs(dest-at)!==1||reduced)return jump(dest)
+ if(splitView(at)&&dest-at===(leafSide?-1:1))return startPan(false)
+ if(Math.abs(dest-at)!==1||reduced)return jump(dest,dest<at?1:0)
  startTurn(dest,false,ms)
 }
-function jump(dest){
+function startPan(manual){
+ const m=turn={pan:true,low:at,start:at,dest:at,t:leafSide,manual,loaded:true,ms:390,job:Promise.resolve()}
+ if(room?.isPop())room.pop()
+ if(!manual)settle(m,true)
+ return m
+}
+function jump(dest,side=dest===at?leafSide:0){
  if(recording||!ready)return
- const id=++runId;clearTimeout(drag?.timer);room?.release();turn=drag=null;at=clamp(dest,0,last)
+ const id=++runId;clearTimeout(drag?.timer);room?.release();turn=drag=null;at=clamp(dest,0,last);leafSide=side
  prepare(at).then(()=>{
   if(id!==runId)return
   if(at===last&&!reduced)drawSky(0)
@@ -6898,16 +7020,22 @@ async function settle(m,finish){
  await m.job
  if(turn!==m||m.settling)return
  m.settling=true
- const end=finish?m.dest:m.start,start=m.t,goal=end-m.low
+ const end=finish?m.dest:m.start,start=m.t,goal=m.pan?(finish?1-leafSide:leafSide):end-m.low
  const duration=reduced?1:Math.max(130,(m.ms||(!m.low?1060:end===last?1390:850))*Math.abs(start-goal))
  const begin=performance.now()
- if(finish){rustle();document.body.classList.toggle('morning',end===last);}
+ if(finish&&!m.pan){rustle();document.body.classList.toggle('morning',end===last);}
  function step(now){
   if(m!==turn)return
   const f=clamp((now-begin)/duration,0,1)
   m.t=start+(goal-start)*(m.manual?(1-(1-f)**2.6):(.5-.5*Math.cos(Math.PI*f)));paint()
   if(f<1)requestAnimationFrame(step)
-  else{at=end;turn=null;paint();ui();prepare(at);if(end===last)showYear();else playPaper()}
+  else{
+   if(m.pan)leafSide=goal
+   else if(finish)leafSide=end<m.start?1:0
+   at=end;turn=null;paint();ui();prepare(at)
+   if(end===last)showYear()
+   else if(!m.pan)playPaper()
+  }
  }
  requestAnimationFrame(step)
 }
@@ -7029,13 +7157,13 @@ function commitFields(){
 function closeEditor(){
  commitFields();dialog.close();resetPages()
  const i=pages.findIndex(p=>p.ids?.includes(selection))
- jump(firstBinding?1:one?i+1:Math.floor(i/2)+1);firstBinding=false
+ jump(firstBinding?1:one?i+1:Math.floor(i/2)+1,firstBinding?0:i%2);firstBinding=false
 }
 function renderGrid(){
  const arr=album.photos,grid=$('grid'),p=arr[selection]
  grid.replaceChildren()
  $('add').disabled=arr.length>=LIMIT
- $('tip').textContent='已选 '+arr.length+' / 60 张 · '+(arr.length===LIMIT?'已满，可移除后再加':'可分批添加，也可拖入照片')
+ $('tip').textContent='已选 '+arr.length+' / 60 张 · '+(arr.length===LIMIT?'已满，可移除后再加':pocket()?'可分批添加':'可分批添加，也可拖入照片')
  arr.forEach((photo,i)=>{
   const b=el('button');b.className='thumb'+(selection===i?' chosen':'');b.setAttribute('aria-label','第 '+(i+1)+' 张')
   b.innerHTML='<img alt="" loading="lazy"><span>'+(i+1)+'</span>';b.firstChild.src=thumbs.get(photo)||photo.src
@@ -7369,9 +7497,12 @@ function createScene(){
  }
  const left=face(false),right=face(false),front=face(false),back=face(true)
  function curve(f,index,side,t=0,grip=0,rigid=false){
-  const map=tex(index,!!turn);if(!map){f.visible=false;return}
+  const map=tex(index,!!turn&&!turn.pan);if(!map){f.visible=false;return}
   f.visible=true;f.material.map=map
   const pos=f.geometry.attributes.position,tint=f.geometry.attributes.color
+  // The turning leaf carries two printed faces. A tiny physical gap keeps
+  // either ink surface clear of the resting stack even near the binding.
+  const gap=f===front||f===back?2:0
   const amount=Math.sin(Math.PI*t)
   let x=0,z=0
   for(let j=0;j<=64;j++){
@@ -7382,7 +7513,7 @@ function createScene(){
     const torque=rigid?0:amount*grip*u*u*(v-.5)
     const bright=1-amount*(.03+.34*Math.pow(Math.sin(theta+torque*.7),4)-.12*Math.sin(u*6+torque*2+t*3))
     tint.setXYZ(i,bright,bright,bright)
-    pos.setXYZ(i,side*(x-torque*190),y+z*.14+amount*grip*u*u*48,z+(rigid?52:33)+slope+amount*(rigid?0:46+75*grip*(v-.5))*u)
+    pos.setXYZ(i,side*(x-torque*190),y+z*.14+amount*grip*u*u*48,z+gap+(rigid?52:33)+slope+amount*(rigid?0:46+75*grip*(v-.5))*u)
    }
    x+=900/64*Math.cos(theta);z+=900/64*Math.sin(theta)
   }
@@ -7541,16 +7672,23 @@ function createScene(){
   // Fold it back to the right of the cover as the book closes.
   const cover=layout(0),spread=layout(1),wide=W/H>=1.48
   const margin=W/2-923*spread.scale
-  const below=!wide&&W/H<.87
+  const below=pocket()||!wide&&W/H<.87
   travel=below?Math.sin(focus*Math.PI):0
   const lerp=(a,b)=>a+(b-a)*focus
   const wc=Math.min(W*.060,Math.max(21,cover.scale*90))
   const openRadius=Math.max(16,Math.min(W*.081,below?(spread.y-spread.scale*615-67)*.43:margin*.41,H*.112))
-  const rad=wide?Math.min(H/825,W/1280)*72:lerp(openRadius,wc)
+  const deskTop=lerp(spread.y-619*spread.scale,cover.y-644*cover.scale)
+  const rad=pocket()?clamp((deskTop-71)*.35,14,W*.083):wide?Math.min(H/825,W/1280,margin/189)*72:lerp(openRadius,wc)
   const s=rad/85
   wax.scale.setScalar(s)
-  let edge=wide?.098*W:lerp(below?.169*W:margin*.49,rad+Math.max(6,W*.016))
+  let edge=wide?Math.min(.098*W,margin*.49):lerp(below?.169*W:margin*.49,rad+Math.max(6,W*.016))
   let level=wide?.295*H:lerp(below?(spread.y-620*spread.scale+58)*.5:Math.max(83+rad,H*.28),Math.max(65+rad,cover.y-560*cover.scale))
+  if(pocket()){
+   edge=lerp(.165*W,.151*W)
+   level=61+(deskTop-63)*.46
+   const visible=deskTop>103
+   wax.visible=halo.visible=candleShadow.visible=spill.visible=visible
+  }else wax.visible=halo.visible=candleShadow.visible=spill.visible=true
   wax.position.set(edge-W/2,H/2-level,26)
   wax.rotation.x=1.00
   const a=wax.position
@@ -7559,25 +7697,37 @@ function createScene(){
   spill.position.set(a.x,a.y+15*s,0);spill.scale.setScalar(s)
   const openLength=Math.min(H*.40,below?W*.47:margin*5.5)
   const closeLength=Math.min(H*.46,cover.scale*710)
-  const length=wide?Math.min(H*.416,margin*5.2):lerp(openLength,closeLength)
+  const length=wide?Math.min(H*.416,margin*2.45):lerp(openLength,closeLength)
   angle=wide?-.215:lerp(below?-1.50:-.1,-.15)
   restSize=length/432
   pen.scale.setScalar(restSize)
   const openEnd=spread.y+620*spread.scale
   const gap=H-openEnd-(H<561?56:120)
-  penX=wide?W*.39:lerp(below?.042*W:W*.5-margin*.43,W*.429)
+  penX=wide?W*.5-margin*.49:lerp(below?.042*W:W*.5-margin*.43,W*.429)
   penY=H/2-(wide?.579*H:lerp(below?openEnd+gap*.48:H*.545,cover.y+cover.scale*145))
+  const lower=lerp(openEnd,cover.y+641*cover.scale)
+  const available=H-lower-lerp(118,145)
+  const penFits=!pocket()||available>50
+  pen.visible=penShadow.visible=penFits
+  if(pocket()){
+   penX=lerp(-W*.033,W*.126)
+   penY=H/2-lower-available*.54
+   angle=lerp(-1.505,-1.405)
+   restSize=Math.min(W*lerp(.49,.56),available*3.6)/432
+   pen.scale.setScalar(Math.max(.1,restSize))
+   travel=0
+  }
   if(held!=='pen'){
    pen.position.set(penX,penY,38);pen.rotation.z=angle
   }
  }
  function update(n,m){
   peel=0;curl=0;const low=m?m.low:n,t=m?.t||0,high=low+1
-  pose=m?mixPose(layout(low),layout(high),ease(t)):layout(n)
+  pose=m?turnPose(m):layout(n)
   const focus=low?0:1-ease(t),s=pose.scale
   arrange(focus)
   volume.position.x=-focus*450
-  journal.position.x=0;journal.position.y=H/2-pose.y
+  journal.position.x=pose.x-W/2+focus*450*s;journal.position.y=H/2-pose.y
   journal.scale.setScalar(s)
   poseZ=-pose.angle
   block[0].visible=!!low||t>.5
@@ -7585,10 +7735,20 @@ function createScene(){
   hinge.visible=coverBoard.visible=deco.visible=!low&&!m
   left.visible=right.visible=front.visible=back.visible=shade.visible=false
   if(m||!n||n===last||!album.photos.length){unfold=false;lean=0}
-  layers(m||!n?[]:indices(n))
+  // Panning between leaves moves the camera only. Keep the raised artwork live.
+  layers((m&&!m.pan)||!n?[]:indices(n))
   if(!m){
    if(n){const ids=indices(n);curve(left,ids[0],-1);curve(right,ids[1],1)}
    else curve(right,-1,1,0,0,true)
+  }else if(t<=0||t>=1||m.pan){
+   // When the pointer is held at a stop only the exposed pair is visible.
+   // Never draw another page at exactly the same depth as that pair.
+   const exposed=m.pan||t<=0?low:high
+   if(!exposed)curve(right,-1,1,0,0,true)
+   else{
+    const [a,b]=indices(exposed)
+    curve(left,a,-1);curve(right,b,1)
+   }
   }else{
    const a=indices(low),b=indices(high)
    curve(right,b[1],1);if(low)curve(left,a[0],-1)
@@ -7602,8 +7762,8 @@ function createScene(){
  }
  function hit(x,y,ignore=false){
   ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam)
-  if(!ignore&&ray.intersectObject(pen,true).length)return {prop:'pen'}
-  if(!ignore&&ray.intersectObject(wax,true).length)return {prop:'wax'}
+  if(!ignore&&pen.visible&&ray.intersectObject(pen,true).length)return {prop:'pen'}
+  if(!ignore&&wax.visible&&ray.intersectObject(wax,true).length)return {prop:'wax'}
   if(!reduced&&!ignore&&!turn){
    for(const {mesh,a,j,id} of loose){
     if(a.hero!=null&&ray.intersectObject(mesh).length)return {hero:a.hero,inside:true,left:j===0,x:a.x,y:a.y,id}
@@ -7659,7 +7819,7 @@ function createScene(){
    journal.scale.setScalar(pose.scale*(1+lift*.088))
    journal.position.z=lift*510+pop*440
    for(const o of [contact,bookShadow]){
-    o.rotation.z=poseZ;o.position.x=(o===contact?1:16)+lift*35;o.position.y=journal.position.y-(o===contact?9:28)-lift*39
+    o.rotation.z=poseZ;o.position.x=journal.position.x+(o===contact?1:16)+lift*35;o.position.y=journal.position.y-(o===contact?9:28)-lift*39
     o.material.opacity=(o===contact?.93:.86)*(1-lift*.76)*(1-pop*.57)
     o.scale.y=(o===contact?1.185:1.32)*1200*pose.scale*(1-.2*pop)
    }
@@ -7775,8 +7935,8 @@ book.onpointerdown=e=>{
  if(!p.inside&&!p.prop)return
  book.setPointerCapture(e.pointerId)
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,p,now:performance.now(),prop:p.prop}
- if(p.inside&&at===last&&p.y>790&&p.x>40&&p.x<860){drag.prop='sea';scrubSky(e.clientX);return}
- if(room&&overLayer(p,'reel')){drag.prop='strip';return}
+ if(p.inside&&at===last&&p.y>(pocket()?801:790)&&p.x>40&&p.x<860){drag.prop='sea';scrubSky(e.clientX);return}
+ if(room&&!pocket()&&overLayer(p,'reel')){drag.prop='strip';return}
  if(p.prop==='pen')room.hold('pen')
  if(p.inside&&room)drag.timer=setTimeout(()=>{
   if(!drag||drag.motion)return
@@ -7794,12 +7954,13 @@ book.onpointermove=e=>{
   clearTimeout(drag.timer)
   const target=at+(dx<0?1:-1)
   if(target<0||target>last||(!album.photos.length&&target>1))return
-  drag.motion=startTurn(target,true)
+  const pan=splitView(at)&&(dx<0?!leafSide:!!leafSide)
+  drag.motion=pan?startPan(true):startTurn(target,true)
  }
  const m=drag.motion
  if(!m)return
- const u=clamp(-dx/(layout(at).scale*900*1.38),-1,1)
- m.t=clamp(at-m.low+u,0,1)
+ const u=clamp(-dx/((pocket()?W*.91:layout(at).scale*900*1.38)),-1,1)
+ m.t=clamp((m.pan?leafSide:at-m.low)+u,0,1)
  m.grip=clamp((drag.p.y-600)/600+dy/(layout(at).scale*340),-1,1)
  if(m.loaded)paint()
 }
@@ -7819,17 +7980,17 @@ book.onpointerup=book.onpointercancel=e=>{
   return
  }
  if(motion){
-  const f=Math.abs(at-motion.low-motion.t)
+  const f=Math.abs((motion.pan?leafSide:at-motion.low)-motion.t)
   settle(motion,click&&(f>.32||f>.085&&performance.now()-now<420))
  }else if(click&&dist<12){
-  if(at===last&&p.left)showYear()
+  if(at===last&&(p.left||pocket()&&p.y<311))showYear()
   else tap(p)
  }
 }
 $('focus').innerHTML=icon('zoom')
 $('focus').onclick=()=>{
  if(turn||!at)return
- let j=at===1&&!album.photos.length?1:indices(at)[0]
+ let j=at===1&&!album.photos.length?1:currentLeaf()
  modal('细读','<canvas id="leaf" width="900" height="1200"></canvas><div class="row">'+btn('before','','prev','','上一页')+'<span id="num"></span>'+btn('after','','next','','下一页')+'</div>','reader')
  const frame=$('leaf')
  async function show(){
@@ -7845,7 +8006,7 @@ $('focus').onclick=()=>{
   if(wide)g.drawImage(tiles.get(j+1).c,900,0)
   $('num').textContent=(wide?(j+1)+' – '+(j+2):(j+1))+' / '+(pages.length-(album.photos.length?0:2))
   $('before').disabled=j===0;$('after').disabled=j===pages.length-(album.photos.length?1:3)
-  if(Math.floor(j/2)+1!==at)jump(Math.floor(j/2)+1)
+  if(Math.floor(j/2)+1!==at||splitView(at)&&leafSide!==j%2)jump(Math.floor(j/2)+1,j%2)
  }
  $('before').onclick=()=>{if(j>0){j-=pages[j-1].kind==='harbor'?2:1;show()}}
  $('after').onclick=()=>{const next=j+(pages[j].kind==='harbor'?2:1);if(next<pages.length-(album.photos.length?0:2)){j=next;show()}}
@@ -7874,6 +8035,8 @@ function ui(){
  document.body.classList.toggle('morning',final)
  $('save').hidden=$('edit').hidden=!own
  $('focus').hidden=!at;const dest=$('controls'),pagesText=at+' / '+last
+ const ordinal=(n,side=0)=>n===0?0:n===last?pages.length-1-(harborAt(last-1)?1:0):2*n-1+side
+ const position=pocket()?ordinal(at,splitView(at)?leafSide:0)+' / '+ordinal(last):pagesText
  const main=(id,text,ico)=>btn(id,text,ico,'primary')
  const link=(id,text)=>btn(id,text,'','link')
  const arrow=(id,ico,aria)=>btn(id,'',ico,'circle',aria)
@@ -7886,7 +8049,7 @@ function ui(){
  else{
   h='<div class="bar">'+arrow('prev','prev','上一页')
   if(final)h+=sample?main('create','做一本自己的','photo'):gift?main('again','再看一遍','back'):main('write',album.wish?'修改寄语':'写下寄语','pen')
-  else h+=btn('index','<span>'+pagesText+'</span>','edit','count','跳到某一页')+arrow('next','next',at===last-1?'翻到 2027':'下一页')
+  else h+=btn('index','<span>'+position+'</span>','edit','count','跳到某一页')+arrow('next','next',at===last-1&&(!splitView(at)||leafSide)?'翻到 2027':'下一页')
   if(!final&&room)h+=arrow('unfold','pop',room.isPop()?'放回纸面':'立起纸景')
   if(!final)h+=arrow('auto',auto?'stop':'play',auto?'暂停':'自动翻页')
   else if(!gift)h+=arrow('again','back','回到封面')
@@ -7894,6 +8057,7 @@ function ui(){
   if(harborAt(at)&&room)h+='<div class="hint">'+(room.isPop()?'长按手帐，拖动看侧面 · 点主图看原照':'点叠页，让海港立起来')+'</div>'
   else if(room?.isPop()&&!final)h+='<div class="hint">长按手帐，拖动看侧面 · 再点叠页放平</div>'
   else if(sample&&!final)h+='<div class="row"><span class="hint sampleTip">'+(room?'点纸笺读祝福 · 点叠页看立体书':'向左翻页 · 点照片看插画')+'</span>'+link('create','做一本自己的')+'</div>'
+  else if(pocket())h+='<div class="hint">'+(final?'轻划海面看日出 · 点天空重播':at===1&&!leafSide?'左滑翻页 · 点邮戳看目录':'左右滑动翻页 · 轻点照片放大')+'</div>'
   else h+='<div class="hint">'+(final?'在海面上左右拖动，让天慢慢亮起来':own&&at===1?'点扉页写卷首语 · 点邮戳看目录':at===last-1?'再翻一页，就是新年':one?'左右滑动翻页 · 轻点照片放大':'点纸笺改祝福 · 点照片看背面 · 拖动翻页')+'</div>'
  }
  dest.innerHTML=h
@@ -7919,15 +8083,19 @@ async function restoreDraft(){
 function indexForm(){
  modal('翻到哪一页？','<div class="grid" style="max-height:54vh" id="grid"></div>')
  for(let i=0;i<=last;i++){
-  const b=el('button'),id=indices(i).map(v=>pages[v]?.ids?.[0]).find(v=>v!==undefined)
-  b.className='thumb'+(i===at?' chosen':'');b.innerHTML='<img alt=""><span>'+(i===last?'2027':!i?'封面':pages[indices(i)[0]]?.kind==='harbor'?'立体跨页':i)+'</span>'
-  if(id===undefined&&i&&i!==last)b.firstChild.replaceWith(document.createTextNode(i===1?'扉页':'岁末'))
-  else b.firstChild.src=!i?(album.photos.find(a=>a.front)?.src||album.photos[0].src):i===last?asset.dawn:thumbs.get(album.photos[id])||album.photos[id].src; if(indices(i).some(j=>album.photos[pages[j]?.ids?.[0]]?.mark))b.classList.add('marked')
-  b.onclick=()=>{dialog.close();jump(i)};$('grid').append(b)
+  for(let side=0;side<(splitView(i)?2:1);side++){
+  const b=el('button'),id=(splitView(i)?[indices(i)[side]]:indices(i)).map(v=>pages[v]?.ids?.[0]).find(v=>v!==undefined)
+  b.className='thumb'+(i===at&&(!splitView(i)||side===leafSide)?' chosen':'');b.innerHTML='<img alt=""><span>'+(i===last?'2027':!i?'封面':pages[indices(i)[0]]?.kind==='harbor'?'立体跨页':splitView(i)?2*i-1+side:i)+'</span>'
+  if(!i)b.firstChild.src=asset.print
+  else if(id===undefined&&i&&i!==last)b.firstChild.replaceWith(document.createTextNode(i===1?'扉页':'岁末'))
+  else b.firstChild.src=i===last?asset.dawn:thumbs.get(album.photos[id])||album.photos[id].src; if((splitView(i)?[indices(i)[side]]:indices(i)).some(j=>album.photos[pages[j]?.ids?.[0]]?.mark))b.classList.add('marked')
+  b.onclick=()=>{dialog.close();jump(i,side)};$('grid').append(b)
+  }
  }
+ requestAnimationFrame(()=>$('grid')?.querySelector('.chosen')?.scrollIntoView({block:'nearest'}))
 }
 function help(){
- modal('翻阅指南','<p>点封面打开手帐。翻开后，右上角放大镜可以逐页细读。在末页轻拖海面，重看日出。点蜡烛可熄灭或点亮。从右向左拖动翻到下一页，反向拖动回到上一页。也可按键盘左右键翻页。把鼠标移到扉页印章上可以预览照片，点击印章看目录。在整理照片里选一张做成立体跨页，可剪出主体，也可保留完整照片。它会在日出前自动展开。点叠页图标立起纸景，再点放平。点第一张照片下的胶片，左右拖动挑照片。轻点照片旁的小笺，阅读或改写这页祝福。整理照片时可以换纸样。点贴纸看它跃起，点纸上插画重播。点照片看全图，点页码跳到想看的日子。翻开手帐时，轻音乐会响起。右上角可开关配乐与翻书声。点照片再翻到背面，可以读手记。点外侧上角折页，点页码可找回折页。</p>'+
+ modal('翻阅指南','<p>点封面打开手帐。手机竖屏左右滑动逐页看，横屏能看到左右两页。翻开后，右上角放大镜可以逐页细读。在末页轻拖海面，重看日出。点蜡烛可熄灭或点亮。从右向左拖动翻到下一页，反向拖动回到上一页。也可按键盘左右键翻页。把鼠标移到扉页印章上可以预览照片，点击印章看目录。在整理照片里选一张做成立体跨页，可剪出主体，也可保留完整照片。它会在日出前自动展开。点叠页图标立起纸景，再点放平。点第一张照片下的胶片，左右拖动挑照片。轻点照片旁的小笺，阅读或改写这页祝福。整理照片时可以换纸样。点贴纸看它跃起，点纸上插画重播。点照片看全图，点页码跳到想看的日子。翻开手帐时，轻音乐会响起。右上角可开关配乐与翻书声。点照片再翻到背面，可以读手记。点外侧上角折页，点页码可找回折页。</p>'+
  (gift?'<p>这是一份离线纪念册。翻到最后，看看留在 2027 的话。</p>':'<p>可以分批选 1 至 60 张照片，选齐后点「装订并翻阅」，建议使用 JPG、PNG 或 WebP。可读取拍摄日期的照片会按时间排列，其他照片保留原位。点扉页写卷首语。长按书面可以把手帐拿起来，拖动桌上的笔可以移动它。整理照片时可以调整顺序、换封面或写旁白。</p><p>照片在本机处理，不会上传。请在离开前主动保存。草稿仅保存在当前浏览器，清除浏览器数据会移除草稿。</p>')+btn('ok','知道了','','solid'))
  $('ok').onclick=()=>dialog.close()
 }
@@ -7957,7 +8125,7 @@ function tap(p){
   if(Math.abs(c*x+s*y)<spot.w/2&&Math.abs(c*y-s*x)<spot.h/2){enlarge(spot.i);return}
  }
  if(at===last&&!sample&&!gift&&(!p.left||one)){wishForm();return}
- go(at+(p.left?-1:1))
+ go(at+(splitView(at)?(p.x<245?-1:1):p.left?-1:1))
 }
 document.addEventListener('keydown',e=>{
  if(dialog.open){
@@ -7979,7 +8147,7 @@ $('home').onclick=()=>{if(!turn){stopAuto();if(sample){album={...empty(),font:al
 $('help').innerHTML=icon('help');$('help').onclick=help
 $('editSound').onclick=$('sound').onclick=ambient;soundUI()
 $('edit').innerHTML=icon('edit',17)+'<span>整理照片</span>';$('edit').title='整理照片';$('edit').ariaLabel='整理照片'
-$('edit').onclick=()=>{if(!turn)editBook(indices(at).map(v=>pages[v]?.ids?.[0]).find(x=>x!==undefined)||0)}
+$('edit').onclick=()=>{if(!turn)editBook((splitView(at)?[currentLeaf()]:indices(at)).map(v=>pages[v]?.ids?.[0]).find(x=>x!==undefined)||0)}
 $('save').innerHTML=icon('save',18)+'<span>保存</span>';$('save').title='保存';$('save').ariaLabel='保存'
 $('save').onclick=()=>{if(!turn)saveForm()}
 $('close').innerHTML=icon('close');$('close').onclick=dismiss
